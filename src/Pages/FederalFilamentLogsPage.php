@@ -213,11 +213,36 @@ class FederalFilamentLogsPage extends Page implements HasForms
 
     public function limparLogs(): void
     {
-        foreach (glob(storage_path('logs/*.log')) as $file) {
-            file_put_contents($file, '');
+        $arquivos = glob(storage_path('logs/*.log'));
+
+        if (empty($arquivos)) {
+            Notification::make()
+                ->warning()
+                ->title('Nenhum arquivo de log encontrado.')
+                ->send();
+
+            return;
+        }
+
+        $falhas = [];
+
+        foreach ($arquivos as $file) {
+            if (!is_writable($file) || file_put_contents($file, '') === false) {
+                $falhas[] = basename($file);
+            }
         }
 
         $this->filtrar();
+
+        if (!empty($falhas)) {
+            Notification::make()
+                ->danger()
+                ->title('Erro ao limpar logs')
+                ->body('Sem permissão de escrita em: ' . implode(', ', $falhas))
+                ->send();
+
+            return;
+        }
 
         Notification::make()
             ->success()
