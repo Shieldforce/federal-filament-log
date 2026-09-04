@@ -227,14 +227,14 @@ class FederalFilamentLogsPage extends Page implements HasForms
         $falhas = [];
 
         foreach ($arquivos as $file) {
-            if (!is_writable($file) || file_put_contents($file, '') === false) {
+            if (! is_writable($file) || file_put_contents($file, '') === false) {
                 $falhas[] = basename($file);
             }
         }
 
         $this->filtrar();
 
-        if (!empty($falhas)) {
+        if (! empty($falhas)) {
             Notification::make()
                 ->danger()
                 ->title('Erro ao limpar logs')

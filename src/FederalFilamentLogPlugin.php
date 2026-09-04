@@ -4,6 +4,7 @@ namespace Shieldforce\FederalFilamentLog;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
+use Shieldforce\FederalFilamentLog\Pages\FederalFilamentLogsPage;
 
 class FederalFilamentLogPlugin implements Plugin
 {
@@ -19,7 +20,7 @@ class FederalFilamentLogPlugin implements Plugin
         $panel
             ->routes(function () {})
             ->pages([
-                \Shieldforce\FederalFilamentLog\Pages\FederalFilamentLogsPage::class,
+                FederalFilamentLogsPage::class,
             ]);
     }
 
